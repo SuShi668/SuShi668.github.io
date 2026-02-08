@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Be My Valentine?</title>
+
+<style>
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background: linear-gradient(135deg, #ffd6e0, #ffeef3);
+    font-family: Arial, sans-serif;
+}
+
+.page { display: none; }
+.active { display: block; }
+
+.container {
+    text-align: center;
+    background-color: #fff;
+    padding: 30px 40px;
+    border-radius: 25px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    max-width: 400px;
+    width: 90%;
+    border: 4px solid #ffb6c1;
+}
+
+h1 {
+    font-size: 2em;
+    color: #d32f2f;
+    margin-bottom: 15px;
+}
+
+p {
+    color: #555;
+    line-height: 1.5;
+}
+
+img {
+    max-width: 100%;
+    border-radius: 15px;
+    margin: 15px 0;
+    border: 3px solid #ffe0e6;
+}
+
+.buttons { margin-top: 20px; }
+
+button {
+    font-size: 1.4em;
+    padding: 10px 25px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    margin: 5px;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+    transition: 0.2s;
+}
+
+.yes-button {
+    background: linear-gradient(135deg, #4caf50, #66bb6a);
+    color: white;
+}
+
+.no-button {
+    background: linear-gradient(135deg, #f44336, #e57373);
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+<!-- หน้า 1 -->
+<div id="page1" class="page active">
+    <div class="container">
+        <h1 id="question">ง้อได้ไหมอ่ะอ้วนน</h1>
+        <img id="mainImage"
+             src="https://media.tenor.com/EDqDfjncsnAAAAAm/happy-pets-love-pets.webp">
+        <div class="buttons">
+            <button class="yes-button" onclick="handleYes()">Yes</button>
+            <button class="no-button" onclick="handleNo()">No</button>
+        </div>
+    </div>
+</div>
+
+<!-- หน้า 2 -->
+<div id="page2" class="page">
+    <div class="container">
+        <h1>การ์ดจากใจจริง ๆ 💖</h1>
+        <p>
+            ขอโทษนะอ้วน ถ้าเค้าทำให้อ้วนไม่สบายใจ 🥺<br>
+            เค้ารู้ตัวแล้ว และจะดูแลความรู้สึกอ้วนให้ดีที่สุด<br>
+            เพราะอ้วนคือคนที่เค้ารักที่สุดเลย 💕
+        </p>
+
+        <br>
+        <button class="yes-button" onclick="goSuccess()">ไปต่อ 💌</button>
+    </div>
+</div>
+
+<!-- หน้า 3 -->
+<div id="page3" class="page">
+    <div class="container">
+        <h1>รักนะค้าบบคนเก่งของเค้า 🥰</h1>
+        <h2>
+            ขอบคุณที่ให้อภัย เค้าจะรักและดูแลอ้วนให้ดีที่สุดเลยนะ 💖
+        </h2>
+        <img src="https://media4.giphy.com/media/9XY4f3FgFTT4QlaYqa/giphy.gif">
+    </div>
+</div>
+
+<script>
+const questions = [
+    "ไม่หายโกรธจริงหรอ?",
+    "จริงๆนะ?",
+    "อ้วนค้าบไม่หายโกรธจริงหรอ",
+    "อ้วนนนหายโกรธนะค้าบ",
+    "ตอบ Yes เถอะ",
+    "อ้วนค้าบบบกด Yes เถอะ"
+];
+
+const yesTexts = [
+    "ง้อก็ได้ 💕",
+    "โอเคก็ได้ 😳",
+    "ยอมแล้ว 🥰",
+    "รักนะ 💖",
+    "กดก็ได้ 💘"
+];
+
+const noTexts = [
+    "ยังงอน 😠",
+    "ไม่! 😤",
+    "ยังไม่หาย 😢",
+    "งอนอยู่ 😭",
+    "ไม่ใจอ่อน 😑"
+];
+
+const images = [
+    "https://media2.giphy.com/media/KOYptxBqx90uW8Z88r/200.gif",
+    "https://i.pinimg.com/originals/9e/49/7f/9e497f8c506f6a79c406e347634ecdb5.gif",
+    "https://i.pinimg.com/originals/39/9f/3a/399f3a676897abad40ab531274239f77.gif",
+    "https://i.pinimg.com/originals/83/f2/44/83f24496bdcde5dad0ce32b07422d754.gif",
+    "https://i.pinimg.com/originals/ce/29/26/ce2926ef5210ef983c82065d02811f13.gif"
+];
+
+let q = 0;
+let i = 0;
+
+function handleNo() {
+    const question = document.getElementById("question");
+    const yesBtn = document.querySelector(".yes-button");
+    const noBtn = document.querySelector(".no-button");
+    const img = document.getElementById("mainImage");
+
+    question.textContent = questions[q];
+    img.src = images[i];
+
+    yesBtn.textContent = yesTexts[q % yesTexts.length];
+    noBtn.textContent = noTexts[q % noTexts.length];
+
+    const size = parseFloat(getComputedStyle(yesBtn).fontSize);
+    yesBtn.style.fontSize = (size * 1.25) + "px";
+
+    q = (q + 1) % questions.length;
+    i = (i + 1) % images.length;
+}
+
+function handleYes() {
+    document.getElementById("question").textContent = "ในที่สุดอ้วนก็กด YES 💖";
+    setTimeout(() => showPage(2), 600);
+}
+
+function goSuccess() {
+    showPage(3);
+}
+
+function showPage(n) {
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    document.getElementById("page" + n).classList.add("active");
+}
+</script>
+
+</body>
+</html>
